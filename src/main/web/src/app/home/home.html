@@ -1,0 +1,22 @@
+<app-top-nav (searchChange)="updateSearchQuery($event)" />
+
+<main>
+  <app-landing-hero />
+  <app-course-catalog [courses]="filteredCourses" />
+
+  <section class="bottom-cta" aria-labelledby="cta-title">
+    <div class="cta-spark" aria-hidden="true">✳</div>
+    <div>
+      <p class="eyebrow">YOUR FUTURE SELF SAYS THANKS</p>
+      <h2 id="cta-title">Curiosity looks good on you.</h2>
+      <p>Find your next course and make your next big thing happen.</p>
+    </div>
+    <a class="button button-dark" href="#courses">Find your course <span aria-hidden="true">↗</span></a>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <a class="footer-brand" href="/" aria-label="Morrow home"><span aria-hidden="true">m.</span> morrow</a>
+  <p>Keep growing. Keep going.</p>
+  <span>© 2026 Morrow Learning</span>
+</footer>

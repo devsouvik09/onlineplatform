@@ -1,0 +1,149 @@
+:host {
+  display: block;
+  min-height: 100vh;
+  background: #fffefa;
+  color: #252b25;
+}
+
+main {
+  overflow: hidden;
+}
+
+.eyebrow {
+  margin: 0 0 0.75rem;
+  color: #ff6848;
+  font-size: 0.67rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+}
+
+h2 {
+  margin: 0;
+  color: #292f29;
+  font-size: clamp(1.65rem, 3vw, 2.3rem);
+  letter-spacing: -0.06em;
+}
+
+.bottom-cta {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  max-width: 1200px;
+  margin: 0 auto 5.2rem;
+  padding: 2.7rem clamp(1.5rem, 5vw, 4rem);
+  overflow: hidden;
+  border-radius: 1rem;
+  background: #f4eee5;
+}
+
+.bottom-cta > div:not(.cta-spark) {
+  position: relative;
+  z-index: 1;
+}
+
+.bottom-cta p:not(.eyebrow) {
+  margin: 0.65rem 0 0;
+  color: #73796f;
+  font-size: 0.82rem;
+}
+
+.button-dark {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  min-height: 3.1rem;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  padding: 0 1.25rem;
+  border-radius: 0.65rem;
+  background: #292f29;
+  color: white;
+  font-size: 0.84rem;
+  font-weight: 750;
+  text-decoration: none;
+  transition: transform 160ms ease, background 160ms ease;
+}
+
+.button-dark:hover {
+  background: #414940;
+  transform: translateY(-2px);
+}
+
+.button-dark span {
+  font-size: 1rem;
+}
+
+.cta-spark {
+  position: absolute;
+  top: -2.5rem;
+  right: 18rem;
+  color: rgba(255, 104, 72, 0.1);
+  font-size: 14rem;
+  line-height: 1;
+}
+
+.site-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.5rem clamp(1.5rem, 8vw, 8rem);
+  border-top: 1px solid #eeece6;
+  color: #838980;
+  font-size: 0.7rem;
+}
+
+.footer-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: #30362f;
+  font-size: 1rem;
+  font-weight: 800;
+  letter-spacing: -0.06em;
+  text-decoration: none;
+}
+
+.footer-brand span {
+  color: #ff6848;
+}
+
+.site-footer p {
+  margin: 0;
+}
+
+.site-footer > span {
+  white-space: nowrap;
+}
+
+@media (max-width: 680px) {
+  .bottom-cta {
+    align-items: flex-start;
+    flex-direction: column;
+    margin: 0 1.25rem 3.5rem;
+    padding: 2rem 1.35rem;
+  }
+
+  .site-footer {
+    flex-wrap: wrap;
+    padding: 1.25rem;
+  }
+
+  .site-footer p {
+    order: 3;
+    flex-basis: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}

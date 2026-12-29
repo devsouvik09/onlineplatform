@@ -1,0 +1,32 @@
+<header class="topbar">
+  <a class="brand" routerLink="/" aria-label="Morrow home">
+    <span class="brand-mark" aria-hidden="true">m.</span>
+    <span class="brand-name">morrow</span>
+  </a>
+
+  <a class="explore-link" href="#categories">Explore <span aria-hidden="true">⌄</span></a>
+
+  <form class="search" role="search" (submit)="submitSearch($event)">
+    <span aria-hidden="true" class="search-icon"></span>
+    <label class="visually-hidden" for="course-search">Search courses</label>
+    <input
+      id="course-search"
+      type="search"
+      name="q"
+      [value]="searchQuery"
+      (input)="updateSearchQuery($event)"
+      placeholder="What do you want to learn?"
+    />
+    <button type="submit" aria-label="Search courses">↵</button>
+  </form>
+
+  <nav class="main-nav" aria-label="Main navigation">
+    <a href="#courses">Teach</a>
+    <a href="#courses">My learning</a>
+  </nav>
+
+  <div class="account-actions">
+    <a class="login-link" routerLink="/login">Log in</a>
+    <a class="signup-link" routerLink="/signup">Sign up</a>
+  </div>
+</header>

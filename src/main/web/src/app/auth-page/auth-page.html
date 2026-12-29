@@ -1,0 +1,116 @@
+<main class="auth-page">
+  <section class="auth-visual" aria-label="Morrow learning">
+    <a class="brand" routerLink="/" aria-label="Morrow home">
+      <span class="brand-mark" aria-hidden="true">m.</span>
+      <span class="brand-name">morrow</span>
+    </a>
+
+    <div class="visual-copy">
+      <p class="eyebrow">YOUR NEXT CHAPTER</p>
+      <h2>Keep growing.<br /><span>Keep going.</span></h2>
+      <p>Learn from expert-led courses and make progress one class at a time.</p>
+    </div>
+
+    <div class="learning-card" aria-hidden="true">
+      <span class="card-icon">✦</span>
+      <div>
+        <strong>Weekly progress</strong>
+        <span>3 of 5 lessons complete</span>
+      </div>
+      <div class="progress-track"><span></span></div>
+    </div>
+  </section>
+
+  <section class="auth-panel" [attr.aria-label]="mode === 'signup' ? 'Create account' : 'Log in'">
+    <div class="auth-form-wrap">
+      @if (mode === 'signup') {
+        <p class="form-kicker">CREATE YOUR ACCOUNT</p>
+        <h1>Start learning today.</h1>
+        <p class="form-intro">Join millions of curious minds growing their skills.</p>
+      } @else {
+        <p class="form-kicker">WELCOME BACK</p>
+        <h1>Log in to Morrow.</h1>
+        <p class="form-intro">Continue your learning journey right where you left off.</p>
+      }
+
+      <form (ngSubmit)="submit()" #authForm="ngForm">
+        @if (mode === 'signup') {
+          <label>
+            <span>Full name</span>
+            <input
+              type="text"
+              name="name"
+              [(ngModel)]="name"
+              autocomplete="name"
+              placeholder="Alex Morgan"
+              required
+            />
+          </label>
+        }
+
+        <label>
+          <span>Email address</span>
+          <input
+            type="email"
+            name="email"
+            [(ngModel)]="email"
+            autocomplete="email"
+            placeholder="you@example.com"
+            required
+          />
+        </label>
+
+        <label>
+          <span>Password</span>
+          <input
+            type="password"
+            name="password"
+            [(ngModel)]="password"
+            [autocomplete]="mode === 'signup' ? 'new-password' : 'current-password'"
+            placeholder="At least 8 characters"
+            minlength="8"
+            required
+          />
+        </label>
+
+        @if (mode === 'login') {
+          <div class="form-options">
+            <label class="remember">
+              <input type="checkbox" name="remember" />
+              <span>Remember me</span>
+            </label>
+            <a href="#forgot-password">Forgot password?</a>
+          </div>
+        } @else {
+          <label class="terms">
+            <input type="checkbox" name="terms" required />
+            <span>I agree to the <a href="#terms">Terms</a> and <a href="#privacy">Privacy Policy</a>.</span>
+          </label>
+        }
+
+        <button type="submit" [disabled]="!authForm.valid">
+          {{ mode === 'signup' ? 'Create account' : 'Log in' }}
+          <span aria-hidden="true">→</span>
+        </button>
+      </form>
+
+      @if (status) {
+        <p class="form-status" role="status">{{ status }}</p>
+      }
+
+      <div class="divider"><span>or</span></div>
+
+      @if (mode === 'signup') {
+        <p class="switch-copy">
+          Already have an account?
+          <a routerLink="/login">Log in</a>
+        </p>
+      } @else {
+        <p class="switch-copy">
+          New to Morrow?
+          <a routerLink="/signup">Create an account</a>
+        </p>
+      }
+    </div>
+  </section>
+</main>

@@ -1,0 +1,21 @@
+<article class="course-card">
+  <div [class]="'course-image tone-' + course.tone">
+    <img [src]="course.image" [alt]="course.imageAlt" loading="lazy" />
+    <span class="course-label">{{ course.label }}</span>
+    <span class="bookmark" aria-hidden="true">♡</span>
+  </div>
+  <div class="course-info">
+    <p class="course-category">{{ course.category }}</p>
+    <h3><a href="#courses">{{ course.title }}</a></h3>
+    <p class="instructor">{{ course.instructor }}</p>
+    <div class="course-rating">
+      <strong>{{ course.rating }}</strong>
+      <span class="stars" [attr.aria-label]="course.rating + ' out of 5 stars'">★★★★★</span>
+      <span class="review-count">({{ course.reviews }})</span>
+    </div>
+    <div class="course-price">
+      <strong>{{ course.price }}</strong>
+      <del>{{ course.originalPrice }}</del>
+    </div>
+  </div>
+</article>
